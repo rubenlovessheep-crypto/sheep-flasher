@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="nl" data-theme="auto">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sheep Flasher ⚡ | Ruben Sheep</title>
+  <meta name="description" content="Flash .bin- en .ino.bin-bestanden op je M5Stack Cardputer of StickS3 vanuit je browser.">
+  <meta name="theme-color" content="#0b130e">
+  <meta name="color-scheme" content="dark light">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2216%22 fill=%22%2338a957%22/%3E%3Cg fill=%22%23f3faf4%22%3E%3Crect x=%2222%22 y=%2212%22 width=%224%22 height=%227%22 rx=%221.5%22/%3E%3Crect x=%2230%22 y=%2212%22 width=%224%22 height=%227%22 rx=%221.5%22/%3E%3Crect x=%2238%22 y=%2212%22 width=%224%22 height=%227%22 rx=%221.5%22/%3E%3Crect x=%2222%22 y=%2245%22 width=%224%22 height=%227%22 rx=%221.5%22/%3E%3Crect x=%2230%22 y=%2245%22 width=%224%22 height=%227%22 rx=%221.5%22/%3E%3Crect x=%2238%22 y=%2245%22 width=%224%22 height=%227%22 rx=%221.5%22/%3E%3Crect x=%2212%22 y=%2222%22 width=%227%22 height=%224%22 rx=%221.5%22/%3E%3Crect x=%2212%22 y=%2230%22 width=%227%22 height=%224%22 rx=%221.5%22/%3E%3Crect x=%2212%22 y=%2238%22 width=%227%22 height=%224%22 rx=%221.5%22/%3E%3Crect x=%2245%22 y=%2222%22 width=%227%22 height=%224%22 rx=%221.5%22/%3E%3Crect x=%2245%22 y=%2230%22 width=%227%22 height=%224%22 rx=%221.5%22/%3E%3Crect x=%2245%22 y=%2238%22 width=%227%22 height=%224%22 rx=%221.5%22/%3E%3Crect x=%2217%22 y=%2217%22 width=%2230%22 height=%2230%22 rx=%226%22/%3E%3C/g%3E%3Cpolygon points=%2235%2C21 25%2C34 31.5%2C34 29%2C43 39%2C30 32.5%2C30%22 fill=%22%2305200f%22/%3E%3C/svg%3E">
+  <script>
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      if (localStorage.getItem('lang') === 'en') document.documentElement.lang = 'en';
+    } catch (e) {}
+  </script>
+  <style>
+    :root {
+      --bg: #0b130e;
+      --surface: #121c15;
+      --surface-2: #19271e;
+      --border: #25392b;
+      --text: #e8f3ec;
+      --muted: #9db5a5;
+      --accent: #38a957;
+      --accent-strong: #4bbd6a;
+      --accent-text: #38a957;
+      --on-accent: #05200f;
+      --glow: rgba(56, 169, 87, 0.16);
+      --shadow: 0 1px 0 rgba(255,255,255,.03) inset;
+      --radius: 18px;
+      --radius-sm: 10px;
+      --font-display: ui-rounded, "SF Pro Rounded", "Hiragino Maru Gothic ProN", "Nunito", "Quicksand", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color-scheme: dark;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f2f8f4;
+      --surface: #ffffff;
+      --surface-2: #e4f1e8;
+      --border: #c9e0d0;
+      --text: #11241a;
+      --muted: #496354;
+      --accent: #38a957;
+      --accent-strong: #2e9149;
+      --accent-text: #1d7a38;
+      --on-accent: #05200f;
+      --glow: rgba(56, 169, 87, 0.16);
+      --shadow: 0 1px 2px rgba(17,36,26,.06);
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: light) {
+      :root[data-theme="auto"] {
+        --bg: #f2f8f4;
+        --surface: #ffffff;
+        --surface-2: #e4f1e8;
+        --border: #c9e0d0;
+        --text: #11241a;
+        --muted: #496354;
+        --accent: #38a957;
+        --accent-strong: #2e9149;
+        --accent-text: #1d7a38;
+        --on-accent: #05200f;
+        --glow: rgba(56, 169, 87, 0.16);
+        --shadow: 0 1px 2px rgba(17,36,26,.06);
+        color-scheme: light;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+    body {
+      background: var(--bg);
+      background-image:
+        radial-gradient(60rem 30rem at 10% -10%, var(--glow), transparent 60%),
+        radial-gradient(40rem 25rem at 100% 100%, var(--glow), transparent 60%);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding:
+        max(20px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(32px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+    }
+
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; }
+
+    a { color: inherit; }
+    a, button, summary, input { touch-action: manipulation; }
+    :focus-visible { outline: 3px solid var(--accent-text); outline-offset: 3px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute; left: 16px; top: -60px;
+      background: var(--accent); color: var(--on-accent);
+      padding: 10px 16px; border-radius: 999px; font-weight: 700; text-decoration: none; z-index: 20;
+    }
+    .skip-link:focus { top: 12px; }
+
+
+    * { -webkit-tap-highlight-color: transparent; }
+    [hidden] { display: none !important; }
+    body { padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
+    .container { max-width: 860px; }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: clamp(20px, 5vw, 40px); }
+    .wordmark { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 800; text-decoration: none; }
+    .logo { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; }
+    .top-actions { display: flex; gap: 8px; }
+    .action-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); font: inherit; font-size: .88rem; font-weight: 600; min-height: 44px; min-width: 44px; padding: 8px 14px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .action-btn:active { background: var(--surface-2); }
+    @media (hover: hover) { .action-btn:hover { border-color: var(--accent-text); background: var(--surface-2); } }
+    @media (max-width: 560px) { .action-btn .label { display: none; } .action-btn.lang-btn { padding: 0 12px; } .wordmark-text { display: none; } }
+    h1 { font-family: var(--font-display); font-size: clamp(2.2rem, 8vw, 3.6rem); line-height: 1.04; font-weight: 800; letter-spacing: -0.035em; margin-bottom: 12px; }
+    .sub { color: var(--muted); font-size: clamp(1rem, 2.4vw, 1.15rem); max-width: 56ch; margin-bottom: 28px; }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; margin-bottom: 16px; box-shadow: var(--shadow); }
+    .panel h2 { font-family: var(--font-display); font-size: 1.2rem; font-weight: 750; letter-spacing: -0.015em; margin-bottom: 8px; }
+    .panel p { color: var(--muted); font-size: .95rem; margin-bottom: 14px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 20px; border-radius: 12px; font: inherit; font-size: .95rem; font-weight: 700; border: 1px solid transparent; cursor: pointer; }
+    .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn-secondary { background: transparent; color: var(--text); border-color: var(--border); }
+    .btn:disabled { opacity: .45; cursor: not-allowed; }
+    .btn:not(:disabled):active { transform: scale(.98); }
+    @media (hover: hover) { .btn-primary:not(:disabled):hover { background: var(--accent-strong); } .btn-secondary:not(:disabled):hover { border-color: var(--accent-text); } }
+    .status { display: inline-flex; align-items: center; gap: 8px; font-size: .92rem; font-weight: 600; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
+    .status.on .dot { background: var(--accent); box-shadow: 0 0 0 4px var(--glow); }
+    .status.busy .dot { background: #e5b53b; }
+    .devices { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .dev-label { font-size: .88rem; color: var(--muted); font-weight: 600; margin-right: 4px; }
+    .chip { font: inherit; font-size: .9rem; font-weight: 600; color: var(--text); background: transparent; border: 1px solid var(--border); min-height: 40px; padding: 6px 16px; border-radius: 999px; cursor: pointer; transition: background-color .15s, border-color .15s; }
+    .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    @media (hover: hover) { .chip:hover { border-color: var(--accent-text); } }
+    .notice { border: 1px solid var(--border); border-left: 4px solid #e5b53b; background: var(--bg); border-radius: var(--radius-sm); padding: 10px 14px; font-size: .9rem; margin-top: 12px; }
+    .notice[hidden] { display: none; }
+    .notice.err { border-left-color: #e5484d; }
+
+    .drop { display: block; border: 2px dashed var(--border); border-radius: var(--radius); padding: 26px 16px; text-align: center; cursor: pointer; font-weight: 600; transition: border-color .15s, background-color .15s; }
+    .drop:focus-within, .drop.over { border-color: var(--accent-text); background: var(--bg); }
+    @media (hover: hover) { .drop:hover { border-color: var(--accent-text); } }
+    .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+    .hint { color: var(--muted); font-size: .88rem; margin-top: 10px; }
+    .files { list-style: none; margin-top: 14px; display: grid; gap: 10px; }
+    .file { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; display: grid; gap: 8px; }
+    .file-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .file-name { font-weight: 700; overflow-wrap: anywhere; }
+    .file-size { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+    .file-mid { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .file label { font-size: .88rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+    .addr { width: 9.5em; min-height: 40px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 600 .95rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .addr:focus { outline: none; border-color: var(--accent-text); box-shadow: 0 0 0 3px var(--glow); }
+    .addr.bad { border-color: #e5484d; }
+    .file-note { font-size: .85rem; color: var(--accent-text); }
+    .file-note.warn { color: #c98a00; }
+    :root[data-theme="dark"] .file-note.warn, :root[data-theme="auto"] .file-note.warn { color: #e5b53b; }
+    @media (prefers-color-scheme: light) { :root[data-theme="auto"] .file-note.warn { color: #9a6700; } }
+    .rm { margin-left: auto; background: none; border: 1px solid var(--border); color: var(--text); border-radius: 8px; min-height: 36px; padding: 0 12px; font: inherit; font-size: .85rem; cursor: pointer; }
+
+    .opts { display: grid; gap: 12px; margin-bottom: 16px; }
+    .opt { display: flex; gap: 10px; align-items: center; font-size: .95rem; }
+    .opt input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent-text); flex-shrink: 0; }
+    .opt select { min-height: 40px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; padding: 0 10px; }
+    .progress { height: 14px; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); overflow: hidden; margin-top: 16px; }
+    .progress > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+    .progress-label { font-size: .88rem; color: var(--muted); margin-top: 6px; min-height: 1.4em; }
+    .log { margin-top: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; max-height: 220px; overflow: auto; font: .8rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+    details summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+    footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--border); padding-top: 18px; margin-top: 28px; display: grid; gap: 4px; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+      .top-bar, h1, .sub, .panel { animation: rise .5s cubic-bezier(.2,.7,.2,1) backwards; }
+      h1 { animation-delay: .05s; } .sub { animation-delay: .1s; }
+      .panel:nth-of-type(1) { animation-delay: .15s; } .panel:nth-of-type(2) { animation-delay: .2s; } .panel:nth-of-type(3) { animation-delay: .25s; } .panel:nth-of-type(4) { animation-delay: .3s; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="logo" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="16" fill="#38a957"/>
+<g fill="#f3faf4"><rect x="22" y="12" width="4" height="7" rx="1.5"/><rect x="30" y="12" width="4" height="7" rx="1.5"/><rect x="38" y="12" width="4" height="7" rx="1.5"/>
+<rect x="22" y="45" width="4" height="7" rx="1.5"/><rect x="30" y="45" width="4" height="7" rx="1.5"/><rect x="38" y="45" width="4" height="7" rx="1.5"/>
+<rect x="12" y="22" width="7" height="4" rx="1.5"/><rect x="12" y="30" width="7" height="4" rx="1.5"/><rect x="12" y="38" width="7" height="4" rx="1.5"/>
+<rect x="45" y="22" width="7" height="4" rx="1.5"/><rect x="45" y="30" width="7" height="4" rx="1.5"/><rect x="45" y="38" width="7" height="4" rx="1.5"/>
+<rect x="17" y="17" width="30" height="30" rx="6"/></g>
+<polygon points="35,21 25,34 31.5,34 29,43 39,30 32.5,30" fill="#05200f"/>
+</symbol></svg>
+  <div class="container">
+    <div class="top-bar">
+      <a class="wordmark" href="https://rubenlovessheep-crypto.github.io/" aria-label="Startpagina"><svg class="logo" aria-hidden="true" focusable="false"><use href="#logo"/></svg><span class="wordmark-text">Sheep Flasher</span></a>
+      <div class="top-actions">
+        <button class="action-btn lang-btn" id="langBtn" type="button" lang="en" aria-label="Switch to English"><span aria-hidden="true" id="langLabel">EN</span></button>
+        <button class="action-btn" id="themeBtn" type="button" aria-label="Thema: auto"><span aria-hidden="true" id="themeIcon">🌗</span><span class="label" id="themeLabel">Auto</span></button>
+      </div>
+    </div>
+
+    <header>
+      <h1 data-i18n="title">Flash je M5Stack</h1>
+      <p class="sub" data-i18n="sub">Flash .bin- en .ino.bin-bestanden op je Cardputer of StickS3, rechtstreeks vanuit je browser.</p>
+    </header>
+
+    <div class="notice err" id="unsupported" hidden data-i18n="unsupported">Deze browser ondersteunt Web Serial niet. Gebruik Chrome, Edge of Opera op een computer.</div>
+
+    <section class="panel" aria-labelledby="s1">
+      <h2 id="s1" data-i18n="step1">1. Verbinden</h2>
+      <div class="devices" role="group" aria-labelledby="devLabel">
+        <span id="devLabel" class="dev-label" data-i18n="devLabel">Apparaat</span>
+        <button type="button" class="chip" data-device="cardputer" aria-pressed="true" data-i18n="devCardputer">Cardputer / Cardputer-Adv</button>
+        <button type="button" class="chip" data-device="sticks3" aria-pressed="false" data-i18n="devSticks3">StickS3</button>
+        <button type="button" class="chip" data-device="other" aria-pressed="false" data-i18n="devOther">Ander ESP32-apparaat</button>
+      </div>
+      <p id="step1text" data-i18n="step1t_cardputer">Zet de Cardputer in download-modus: houd de G0-knop ingedrukt, sluit de USB-kabel aan en laat G0 los. Kies daarna de poort in het venster van je browser.</p>
+      <div class="row">
+        <button class="btn btn-primary" id="connectBtn" type="button" data-i18n="connect">Verbind met apparaat</button>
+        <button class="btn btn-secondary" id="disconnectBtn" type="button" hidden data-i18n="disconnect">Verbinding verbreken</button>
+        <span class="status" id="status" role="status"><span class="dot"></span><span id="statusText">Niet verbonden</span></span>
+      </div>
+      <div class="notice" id="msgBox" hidden role="alert"></div>
+    </section>
+
+    <section class="panel" aria-labelledby="s2">
+      <h2 id="s2" data-i18n="step2">2. Bestanden kiezen</h2>
+      <label class="drop" id="drop" for="fileInput"><span data-i18n="drop">Kies .bin-bestanden of sleep ze hierheen</span><input id="fileInput" type="file" accept=".bin" multiple></label>
+      <p class="hint" data-i18n="dropHint">Een .ino.bin is alleen de app. Een merged .bin is een volledige image. Het adres wordt automatisch gekozen en je kunt het aanpassen.</p>
+      <p class="hint" id="noFiles" data-i18n="noFiles">Nog geen bestanden gekozen.</p>
+      <ul class="files" id="fileList"></ul>
+      <div class="notice" id="warnBox" hidden></div>
+    </section>
+
+    <section class="panel" aria-labelledby="s3">
+      <h2 id="s3" data-i18n="step3">3. Flashen</h2>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" id="eraseAll"><span data-i18n="optErase">Wis eerst al het flashgeheugen (alles op het toestel verdwijnt)</span></label>
+        <label class="opt"><input type="checkbox" id="resetAfter" checked><span data-i18n="optReset">Herstart het toestel na het flashen</span></label>
+        <label class="opt"><span data-i18n="optBaud">Snelheid</span>
+          <select id="baud"><option value="921600" selected>921600</option><option value="460800">460800</option><option value="115200">115200</option></select></label>
+      </div>
+      <button class="btn btn-primary" id="flashBtn" type="button" disabled data-i18n="flash">Flash nu</button>
+      <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+      <div class="progress-label" id="plabel" aria-live="polite"></div>
+      <details><summary data-i18n="log">Logboek</summary><div class="log" id="log"></div></details>
+    </section>
+
+    <section class="panel" aria-labelledby="s4">
+      <h2 id="s4" data-i18n="recTitle">Terug naar Sheep Launcher</h2>
+      <p data-i18n="recText">Wist de bootkeuze (otadata, 0xE000–0xFFFF) zodat het toestel weer in de Sheep Launcher start. Werkt alleen met de partitietabel van Sheep Launcher.</p>
+      <button class="btn btn-secondary" id="recoverBtn" type="button" disabled data-i18n="recBtn">Herstel launcher</button>
+    </section>
+
+    <footer>
+      <span data-i18n="privacy">Flashen gebeurt lokaal in je browser. Je bestanden worden niet geüpload.</span>
+      <span data-i18n="made">Gemaakt door Ruben Sheep 🐑</span>
+    </footer>
+  </div>
+  <script>
+(function () {
+  var I18N = {"back": {"nl": "Startpagina", "en": "Start page"}, "title": {"nl": "Flash je M5Stack", "en": "Flash your M5Stack"}, "sub": {"nl": "Flash .bin- en .ino.bin-bestanden op je Cardputer of StickS3, rechtstreeks vanuit je browser.", "en": "Flash .bin and .ino.bin files to your Cardputer or StickS3 straight from your browser."}, "unsupported": {"nl": "Deze browser ondersteunt Web Serial niet. Gebruik Chrome, Edge of Opera op een computer.", "en": "This browser does not support Web Serial. Use Chrome, Edge or Opera on a computer."}, "step1": {"nl": "1. Verbinden", "en": "1. Connect"}, "step1t": {"nl": "Zet de Cardputer in download-modus: houd de G0-knop ingedrukt, sluit de USB-kabel aan en laat G0 los. Kies daarna de poort in het venster van je browser.", "en": "Put the Cardputer in download mode: hold the G0 button, plug in the USB cable, then release G0. Then pick the port in your browser's dialog."}, "connect": {"nl": "Verbind met apparaat", "en": "Connect to device"}, "disconnect": {"nl": "Verbinding verbreken", "en": "Disconnect"}, "stNo": {"nl": "Niet verbonden", "en": "Not connected"}, "stConnecting": {"nl": "Verbinden…", "en": "Connecting…"}, "stYes": {"nl": "Verbonden met {chip}", "en": "Connected to {chip}"}, "notS3": {"nl": "Let op: dit is geen ESP32-S3, maar de {device} heeft er wel een.", "en": "Note: this is not an ESP32-S3, but the {device} has one."}, "step2": {"nl": "2. Bestanden kiezen", "en": "2. Choose files"}, "drop": {"nl": "Kies .bin-bestanden of sleep ze hierheen", "en": "Choose .bin files or drag them here"}, "dropHint": {"nl": "Een .ino.bin is alleen de app. Een merged .bin is een volledige image. Het adres wordt automatisch gekozen en je kunt het aanpassen.", "en": "A .ino.bin is the app only. A merged .bin is a complete image. The address is picked automatically and you can change it."}, "addr": {"nl": "Adres", "en": "Address"}, "remove": {"nl": "Verwijderen", "en": "Remove"}, "detFull": {"nl": "Volledige image herkend, adres 0x0", "en": "Complete image detected, address 0x0"}, "detApp": {"nl": "App-image, adres 0x10000", "en": "App image, address 0x10000"}, "detBoot": {"nl": "Bootloader, adres 0x0 (ESP32-S3)", "en": "Bootloader, address 0x0 (ESP32-S3)"}, "detPart": {"nl": "Partitietabel, adres 0x8000", "en": "Partition table, address 0x8000"}, "detBootApp": {"nl": "boot_app0, adres 0xE000", "en": "boot_app0, address 0xE000"}, "badMagic": {"nl": "Dit lijkt geen geldig ESP-image (eerste byte is niet 0xE9).", "en": "This does not look like a valid ESP image (first byte is not 0xE9)."}, "badAddr": {"nl": "Ongeldig adres: gebruik hex (zoals 0x10000), een veelvoud van 0x1000.", "en": "Invalid address: use hex (like 0x10000), a multiple of 0x1000."}, "overlap": {"nl": "Deze bestanden overlappen elkaar in het geheugen.", "en": "These files overlap in flash memory."}, "noFiles": {"nl": "Nog geen bestanden gekozen.", "en": "No files chosen yet."}, "step3": {"nl": "3. Flashen", "en": "3. Flash"}, "optErase": {"nl": "Wis eerst al het flashgeheugen (alles op het toestel verdwijnt)", "en": "Erase all flash first (everything on the device is removed)"}, "optBaud": {"nl": "Snelheid", "en": "Speed"}, "optReset": {"nl": "Herstart het toestel na het flashen", "en": "Restart the device after flashing"}, "flash": {"nl": "Flash nu", "en": "Flash now"}, "flashing": {"nl": "Bezig met flashen…", "en": "Flashing…"}, "done": {"nl": "Klaar! Het toestel is herstart.", "en": "Done! The device has restarted."}, "doneNoReset": {"nl": "Klaar! Haal de USB-kabel los en sluit hem weer aan om te starten.", "en": "Done! Unplug and replug the USB cable to start it."}, "failed": {"nl": "Flashen mislukt: {err}", "en": "Flashing failed: {err}"}, "confirmErase": {"nl": "Weet je zeker dat je al het flashgeheugen wilt wissen?", "en": "Are you sure you want to erase all flash memory?"}, "loadingLib": {"nl": "Flash-bibliotheek laden…", "en": "Loading flash library…"}, "libFail": {"nl": "Kon de flash-bibliotheek niet laden. Controleer je internetverbinding.", "en": "Could not load the flash library. Check your internet connection."}, "recTitle": {"nl": "Terug naar Sheep Launcher", "en": "Back to Sheep Launcher"}, "recText": {"nl": "Wist de bootkeuze (otadata, 0xE000–0xFFFF) zodat het toestel weer in de Sheep Launcher start. Werkt alleen met de partitietabel van Sheep Launcher.", "en": "Clears the boot choice (otadata, 0xE000–0xFFFF) so the device boots into Sheep Launcher again. Only works with the Sheep Launcher partition table."}, "recBtn": {"nl": "Herstel launcher", "en": "Restore launcher"}, "recDone": {"nl": "Bootkeuze gewist. Haal de USB-kabel los en sluit hem weer aan.", "en": "Boot choice cleared. Unplug and replug the USB cable."}, "log": {"nl": "Logboek", "en": "Log"}, "privacy": {"nl": "Flashen gebeurt lokaal in je browser. Je bestanden worden niet geüpload.", "en": "Flashing happens locally in your browser. Your files are not uploaded."}, "made": {"nl": "Gemaakt door Ruben Sheep 🐑", "en": "Made by Ruben Sheep 🐑"}, "thAuto": {"nl": "Auto", "en": "Auto"}, "thLight": {"nl": "Licht", "en": "Light"}, "thDark": {"nl": "Donker", "en": "Dark"}, "thAria": {"nl": "Thema: {mode}. Klik om te wisselen.", "en": "Theme: {mode}. Click to change."}, "langLabel": {"nl": "EN", "en": "NL"}, "langAria": {"nl": "Switch to English", "en": "Wissel naar Nederlands"}, "metaDesc": {"nl": "Flash .bin- en .ino.bin-bestanden op je M5Stack Cardputer of StickS3 vanuit je browser.", "en": "Flash .bin and .ino.bin files to your M5Stack Cardputer or StickS3 from your browser."}, "kb": {"nl": "kB", "en": "kB"}, "devLabel": {"nl": "Apparaat", "en": "Device"}, "devCardputer": {"nl": "Cardputer / Cardputer-Adv", "en": "Cardputer / Cardputer-Adv"}, "devSticks3": {"nl": "StickS3", "en": "StickS3"}, "devOther": {"nl": "Ander ESP32-apparaat", "en": "Other ESP32 device"}, "step1t_cardputer": {"nl": "Zet de Cardputer in download-modus: houd de G0-knop ingedrukt, sluit de USB-kabel aan en laat G0 los. Kies daarna de poort in het venster van je browser.", "en": "Put the Cardputer in download mode: hold the G0 button, plug in the USB cable, then release G0. Then pick the port in your browser's dialog."}, "step1t_sticks3": {"nl": "Zet de StickS3 in download-modus: sluit de USB-kabel aan en houd de knop aan de zijkant (reset) ingedrukt tot de groene led gaat knipperen. Kies daarna de poort in het venster van je browser.", "en": "Put the StickS3 in download mode: plug in the USB cable and hold the button on the side (reset) until the green LED flashes. Then pick the port in your browser's dialog."}, "step1t_other": {"nl": "Zet je apparaat in download-modus (meestal houd je BOOT of G0 ingedrukt terwijl je de USB-kabel aansluit). Kies daarna de poort in het venster van je browser.", "en": "Put your device in download mode (usually hold BOOT or G0 while plugging in the USB cable). Then pick the port in your browser's dialog."}};
+  var root = document.documentElement;
+  var lang = root.lang === 'en' ? 'en' : 'nl';
+  function t(key, vars) { var s = I18N[key] ? I18N[key][lang] : key; if (vars) for (var v in vars) s = s.replace('{' + v + '}', vars[v]); return s; }
+  var $ = function (id) { return document.getElementById(id); };
+
+  var ESP_URLS = ['https://cdn.jsdelivr.net/npm/esptool-js@0.6.0/bundle.js', 'https://unpkg.com/esptool-js@0.6.0/bundle.js'];
+  var lib = null, transport = null, loader = null, chipName = '';
+  var device = 'cardputer';
+  try { var sd = localStorage.getItem('device'); if (sd === 'sticks3' || sd === 'other' || sd === 'cardputer') device = sd; } catch (e) {}
+  function deviceName() { return device === 'sticks3' ? 'StickS3' : 'Cardputer'; }
+  var state = 'idle'; // idle | connecting | connected | flashing
+  var files = []; // {name, size, bytes, addr, addrText, note, noteWarn}
+
+  var supported = 'serial' in navigator;
+  var els = { connect: $('connectBtn'), disconnect: $('disconnectBtn'), status: $('status'), statusText: $('statusText'),
+    flash: $('flashBtn'), recover: $('recoverBtn'), progress: $('bar'), plabel: $('plabel'), log: $('log'),
+    list: $('fileList'), none: $('noFiles'), warn: $('warnBox'), msg: $('msgBox'), erase: $('eraseAll'), baud: $('baud'), reset: $('resetAfter') };
+
+  function log(s) { els.log.textContent += s + '\n'; els.log.scrollTop = els.log.scrollHeight; }
+  var terminal = { clean: function () {}, writeLine: function (s) { log(s); }, write: function (s) { els.log.textContent += s; } };
+
+  function say(text, isErr) { els.msg.hidden = !text; els.msg.textContent = text || ''; els.msg.classList.toggle('err', !!isErr); }
+
+  /* ---------- Bestanden ---------- */
+  function fmtSize(n) { return n >= 1048576 ? (n / 1048576).toFixed(2) + ' MB' : (n / 1024).toFixed(1) + ' kB'; }
+  function hex(n) { return '0x' + n.toString(16).toUpperCase(); }
+
+  function detect(name, b) {
+    var n = name.toLowerCase();
+    if (b.length > 0x8002 && b[0x8000] === 0xAA && b[0x8001] === 0x50) return { addr: 0x0, key: 'detFull' };
+    if (/merged/.test(n)) return { addr: 0x0, key: 'detFull' };
+    if (/bootloader/.test(n)) return { addr: 0x0, key: 'detBoot' };
+    if (/partition/.test(n)) return { addr: 0x8000, key: 'detPart' };
+    if (/boot_app0/.test(n)) return { addr: 0xE000, key: 'detBootApp' };
+    return { addr: 0x10000, key: 'detApp' };
+  }
+  function parseAddr(text) {
+    var s = String(text).trim();
+    var v = /^0x[0-9a-f]+$/i.test(s) ? parseInt(s, 16) : (/^\d+$/.test(s) ? parseInt(s, 10) : NaN);
+    return (isNaN(v) || v < 0 || v % 0x1000 !== 0 || v > 0x1000000) ? NaN : v;
+  }
+
+  function addFiles(fileList) {
+    var arr = Array.prototype.slice.call(fileList).filter(function (f) { return /\.bin$/i.test(f.name); });
+    Promise.all(arr.map(function (f) {
+      return f.arrayBuffer().then(function (buf) {
+        var bytes = new Uint8Array(buf), d = detect(f.name, bytes);
+        files.push({ name: f.name, size: bytes.length, bytes: bytes, addr: d.addr, addrText: hex(d.addr), key: d.key, magic: bytes[0] === 0xE9 });
+      });
+    })).then(renderFiles);
+  }
+
+  function checkFiles() {
+    var ok = true, overlap = false;
+    files.forEach(function (f) { f.addr = parseAddr(f.addrText); if (isNaN(f.addr)) ok = false; });
+    var sorted = files.filter(function (f) { return !isNaN(f.addr); }).sort(function (a, b) { return a.addr - b.addr; });
+    for (var i = 1; i < sorted.length; i++) if (sorted[i].addr < sorted[i - 1].addr + sorted[i - 1].size) overlap = true;
+    els.warn.hidden = !overlap; els.warn.textContent = overlap ? t('overlap') : '';
+    return ok && !overlap && files.length > 0;
+  }
+
+  function renderFiles() {
+    els.list.innerHTML = '';
+    els.none.hidden = files.length > 0;
+    files.forEach(function (f, i) {
+      var li = document.createElement('li'); li.className = 'file';
+      var top = document.createElement('div'); top.className = 'file-top';
+      var nm = document.createElement('span'); nm.className = 'file-name'; nm.textContent = f.name;
+      var sz = document.createElement('span'); sz.className = 'file-size'; sz.textContent = fmtSize(f.size);
+      top.appendChild(nm); top.appendChild(sz);
+      var mid = document.createElement('div'); mid.className = 'file-mid';
+      var lab = document.createElement('label'); lab.appendChild(document.createTextNode(t('addr')));
+      var inp = document.createElement('input'); inp.className = 'addr'; inp.value = f.addrText; inp.spellcheck = false; inp.setAttribute('aria-label', t('addr') + ' ' + f.name);
+      inp.addEventListener('input', function () { f.addrText = inp.value; inp.classList.toggle('bad', isNaN(parseAddr(inp.value))); updateUI(); });
+      lab.appendChild(inp);
+      var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'rm'; rm.textContent = t('remove');
+      rm.addEventListener('click', function () { files.splice(i, 1); renderFiles(); });
+      mid.appendChild(lab); mid.appendChild(rm);
+      var note = document.createElement('div'); note.className = 'file-note'; note.textContent = t(f.key);
+      li.appendChild(top); li.appendChild(mid); li.appendChild(note);
+      if (!f.magic) { var w = document.createElement('div'); w.className = 'file-note warn'; w.textContent = t('badMagic'); li.appendChild(w); }
+      els.list.appendChild(li);
+    });
+    updateUI();
+  }
+
+  /* ---------- Verbinden ---------- */
+  function loadLib() {
+    if (lib) return Promise.resolve(lib);
+    els.plabel.textContent = t('loadingLib');
+    var i = 0;
+    function next() {
+      if (i >= ESP_URLS.length) return Promise.reject(new Error(t('libFail')));
+      return import(ESP_URLS[i++]).then(function (m) { lib = m; return m; }, next);
+    }
+    return next();
+  }
+
+  function setState(s) { state = s; updateUI(); }
+
+  function updateUI() {
+    var connected = state === 'connected', busy = state === 'connecting' || state === 'flashing';
+    els.status.classList.toggle('on', connected);
+    els.status.classList.toggle('busy', busy);
+    els.statusText.textContent = state === 'connecting' ? t('stConnecting') : connected ? t('stYes', { chip: chipName }) : (state === 'flashing' ? t('flashing') : t('stNo'));
+    els.connect.hidden = connected || state === 'flashing';
+    els.connect.disabled = !supported || busy;
+    els.disconnect.hidden = !connected;
+    var valid = checkFiles();
+    els.flash.disabled = !(connected && valid);
+    els.recover.disabled = !connected;
+    els.erase.disabled = els.baud.disabled = els.reset.disabled = state === 'flashing';
+  }
+
+  function connect() {
+    say('');
+    setState('connecting');
+    loadLib().then(function (m) {
+      return navigator.serial.requestPort().then(function (port) {
+        transport = new m.Transport(port, true);
+        loader = new m.ESPLoader({ transport: transport, baudrate: parseInt(els.baud.value, 10), romBaudrate: 115200, terminal: terminal });
+        return loader.main();
+      });
+    }).then(function (name) {
+      chipName = String(name || (loader.chip && loader.chip.CHIP_NAME) || 'ESP');
+      log('> ' + chipName);
+      setState('connected');
+      if (device !== 'other' && !/S3/i.test(chipName)) say(t('notS3', { device: deviceName() }));
+    }).catch(function (e) {
+      if (transport) { try { transport.disconnect(); } catch (x) {} }
+      transport = loader = null;
+      setState('idle');
+      if (e && e.name === 'NotFoundError') return; // venster gesloten
+      say(e && e.message ? e.message : String(e), true);
+    });
+  }
+
+  function disconnect() {
+    var p = transport ? Promise.resolve().then(function () { return transport.disconnect(); }).catch(function () {}) : Promise.resolve();
+    p.then(function () { transport = loader = null; chipName = ''; setState('idle'); });
+  }
+
+  /* ---------- Flashen ---------- */
+  function flash() {
+    if (!checkFiles()) return;
+    var eraseAll = els.erase.checked;
+    if (eraseAll && !window.confirm(t('confirmErase'))) return;
+    say(''); setState('flashing'); setBar(0, '');
+    var total = files.reduce(function (s, f) { return s + f.size; }, 0), before = 0;
+    var arr = files.map(function (f) { return { data: f.bytes, address: f.addr }; });
+    var offsets = []; files.forEach(function (f) { offsets.push(before); before += f.size; });
+
+    loader.writeFlash({
+      fileArray: arr, flashSize: 'keep', flashMode: 'keep', flashFreq: 'keep', eraseAll: eraseAll, compress: true,
+      reportProgress: function (idx, written, tot) {
+        var pct = ((offsets[idx] + (written / tot) * files[idx].size) / total) * 100;
+        setBar(pct, files[idx].name);
+      }
+    }).then(function () {
+      setBar(100, '');
+      if (els.reset.checked) return loader.after('hard_reset');
+    }).then(function () {
+      say(els.reset.checked ? t('done') : t('doneNoReset'));
+      return transport.disconnect().catch(function () {});
+    }).then(function () {
+      transport = loader = null; chipName = ''; setState('idle');
+    }).catch(function (e) {
+      setState('connected');
+      say(t('failed', { err: e && e.message ? e.message : String(e) }), true);
+    });
+  }
+
+  function setBar(pct, name) {
+    els.progress.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    els.plabel.textContent = pct > 0 ? Math.floor(pct) + '%' + (name ? ' · ' + name : '') : '';
+  }
+
+  /* ---------- Launcher herstellen: otadata wissen ---------- */
+  function recover() {
+    say(''); setState('flashing');
+    var done = function () {
+      say(t('recDone'));
+      return transport.disconnect().catch(function () {}).then(function () { transport = loader = null; chipName = ''; setState('idle'); });
+    };
+    var fallback = function () {
+      return loader.writeFlash({ fileArray: [{ data: new Uint8Array(0x2000).fill(0xFF), address: 0xE000 }], flashSize: 'keep', flashMode: 'keep', flashFreq: 'keep', eraseAll: false, compress: true, reportProgress: function () {} });
+    };
+    Promise.resolve().then(function () { return loader.eraseRegion(0xE000, 0x2000); }).catch(fallback)
+      .then(function () { return els.reset.checked ? loader.after('hard_reset') : null; })
+      .then(done)
+      .catch(function (e) { setState('connected'); say(t('failed', { err: e && e.message ? e.message : String(e) }), true); });
+  }
+
+  els.connect.addEventListener('click', connect);
+  els.disconnect.addEventListener('click', disconnect);
+  els.flash.addEventListener('click', flash);
+  els.recover.addEventListener('click', recover);
+  if (supported) navigator.serial.addEventListener('disconnect', function () { if (state === 'connected') { transport = loader = null; chipName = ''; setState('idle'); } });
+
+  /* Apparaat kiezen */
+  var devChips = Array.prototype.slice.call(document.querySelectorAll('[data-device]'));
+  function setDevice(d, save) {
+    device = d;
+    if (save) { try { localStorage.setItem('device', d); } catch (e) {} }
+    devChips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.device === d)); });
+    var el = $('step1text'); el.dataset.i18n = 'step1t_' + d; el.textContent = t('step1t_' + d);
+  }
+  devChips.forEach(function (c) { c.addEventListener('click', function () { setDevice(c.dataset.device, true); }); });
+  setDevice(device, false);
+
+  /* Bestanden kiezen en slepen */
+  var drop = $('drop'), input = $('fileInput');
+  input.addEventListener('change', function () { addFiles(input.files); input.value = ''; });
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { if (e.dataTransfer) addFiles(e.dataTransfer.files); });
+
+  /* ---------- Thema ---------- */
+  var meta = document.querySelector('meta[name="theme-color"]');
+  var mq = window.matchMedia('(prefers-color-scheme: light)');
+  var MODES = ['auto', 'light', 'dark'], ICONS = { auto: '🌗', light: '☀️', dark: '🌙' }, LABELS = { auto: 'thAuto', light: 'thLight', dark: 'thDark' };
+  function mode() { var m = root.dataset.theme; return MODES.indexOf(m) === -1 ? 'auto' : m; }
+  function isLight() { var m = mode(); return m === 'light' || (m === 'auto' && mq.matches); }
+  function syncTheme() {
+    var m = mode();
+    meta.setAttribute('content', isLight() ? '#f2f8f4' : '#0b130e');
+    $('themeIcon').textContent = ICONS[m]; $('themeLabel').textContent = t(LABELS[m]);
+    $('themeBtn').setAttribute('aria-label', t('thAria', { mode: t(LABELS[m]).toLocaleLowerCase(lang) }));
+  }
+  $('themeBtn').addEventListener('click', function () {
+    var next = MODES[(MODES.indexOf(mode()) + 1) % MODES.length];
+    root.dataset.theme = next;
+    try { if (next === 'auto') localStorage.removeItem('theme'); else localStorage.setItem('theme', next); } catch (e) {}
+    syncTheme();
+  });
+  if (mq.addEventListener) mq.addEventListener('change', syncTheme);
+
+  /* ---------- Taal ---------- */
+  function translate() {
+    root.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.dataset.i18n); });
+    document.querySelector('meta[name="description"]').setAttribute('content', t('metaDesc'));
+    $('langLabel').textContent = t('langLabel'); $('langBtn').setAttribute('aria-label', t('langAria')); $('langBtn').setAttribute('lang', lang === 'nl' ? 'en' : 'nl');
+    syncTheme(); renderFiles();
+  }
+  $('langBtn').addEventListener('click', function () {
+    lang = lang === 'nl' ? 'en' : 'nl';
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+    translate();
+  });
+
+  if (!supported) { $('unsupported').hidden = false; }
+  translate();
+})();
+</script>
+</body>
+</html>
